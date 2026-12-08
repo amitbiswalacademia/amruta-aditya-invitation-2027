@@ -1,8 +1,0 @@
-.invitation .programme-link { display: flex; width: max-content; max-width: 100%; }
-.music-jump { display: inline-flex; align-items: center; min-height: 44px; margin-top: .95rem; color: var(--jade-ink); text-underline-offset: .25em; font: 650 .9rem/1.35 var(--sans); }
-.invitation .music-jump + .programme-link { margin-top: .35rem; }
-.wedding-music { background: var(--paper); padding: clamp(2.8rem, 7vw, 5.2rem) 0; text-align: center; border-block: 1px solid var(--line); }
-.wedding-music .wrap { width: min(100% - 2.35rem, 38rem); }
-.wedding-music .section-title { margin-bottom: 1.3rem; }
-.wedding-music iframe { display: block; box-sizing: content-box; width: 100%; max-width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 9; border: 0; background: var(--band); }
-.wedding-music .watch-song { display: inline-flex; align-items: center; min-height: 44px; margin-top: .45rem; font: 650 .85rem/1.45 var(--sans); text-underline-offset: .25em; color: var(--jade-ink); }

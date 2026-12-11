@@ -41,6 +41,32 @@
       font: 700 .875rem var(--sans); padding: .8rem 1rem;
     }
     .skip:focus { transform: none; }
+    .music-toggle {
+      position: fixed;
+      z-index: 6;
+      right: calc(.875rem + env(safe-area-inset-right, 0px));
+      bottom: calc(.875rem + env(safe-area-inset-bottom, 0px));
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--hero-gold);
+      border-radius: 50%;
+      background: var(--band);
+      color: var(--hero-ink);
+      box-shadow: 0 2px 8px #32131d40;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .music-toggle:not([hidden]) { display: grid; }
+    .music-toggle svg { width: 20px; height: 20px; }
+    .music-toggle:focus-visible { outline: 2px solid var(--jade-ink); outline-offset: 3px; }
+    .music-toggle[aria-pressed="true"] {
+      border-color: var(--jade-on-maroon);
+      background: var(--jade-ink);
+    }
+    .music-toggle[aria-pressed="true"] .music-waves,
+    .music-toggle[aria-pressed="false"] .music-mute-mark { display: none; }
     .label { font: 650 .69rem/1.35 var(--sans); letter-spacing: .15em; text-transform: uppercase; }
     .hero {
       isolation: isolate; position: relative; display: grid; grid-template-rows: 1fr auto;

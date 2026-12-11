@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://amitbiswalacademia.github.io/amruta-aditya-invitation-2027/assets/wedding-invitation-odia.jpg">
   <link rel="image_src" href="https://amitbiswalacademia.github.io/amruta-aditya-invitation-2027/assets/wedding-invitation-odia.jpg">
-  <link rel="stylesheet" href="../assets/or.css">
+  <link rel="stylesheet" href="../assets/or.css?v=2">
 </head>
 <body>
   <header id="top" class="hero" aria-label="ବିବାହ ନିମନ୍ତ୍ରଣର ପ୍ରଥମ ପୃଷ୍ଠା">
@@ -191,6 +191,14 @@
     </div>
   </header>
 
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="ସଙ୍ଗୀତକୁ ନିଃଶବ୍ଦ କରନ୍ତୁ" aria-pressed="false" title="ସଙ୍ଗୀତକୁ ନିଃଶବ୍ଦ କରନ୍ତୁ" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path class="music-waves" d="M15 9a4.25 4.25 0 0 1 0 6m3-8.5a7.75 7.75 0 0 1 0 11"/>
+      <path class="music-mute-mark" d="m15 10 5 5m0-5-5 5"/>
+    </svg>
+  </button>
+
   <div class="invitation-pages">
     <main aria-label="ଅମୃତା ଓ ଆଦିତ୍ୟଙ୍କ ବିବାହ">
       <section class="invitation" id="invitation" tabindex="-1" aria-labelledby="invitation-title">
@@ -302,15 +310,32 @@
       <a class="top-link" href="#top">ପ୍ରଥମ ପୃଷ୍ଠାକୁ ଫେରନ୍ତୁ</a>
     </footer>
   </div>
+  <audio id="wedding-music" src="../assets/bahaghara-seta-milana.mp3" preload="none" loop></audio>
   <script>
     const candle = document.getElementById('light-candle');
     const invitation = document.getElementById('invitation');
+    const weddingMusic = document.getElementById('wedding-music');
+    const musicToggle = document.getElementById('music-toggle');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let musicStarted = false;
     let opening;
+
+    weddingMusic.addEventListener('playing', () => { musicToggle.hidden = false; }, { once: true });
+
+    musicToggle.addEventListener('click', () => {
+      const muted = !weddingMusic.muted;
+      weddingMusic.muted = muted;
+      musicToggle.setAttribute('aria-pressed', String(muted));
+      musicToggle.title = muted ? 'ସଙ୍ଗୀତର ଶବ୍ଦ ଚାଲୁ କରନ୍ତୁ' : 'ସଙ୍ଗୀତକୁ ନିଃଶବ୍ଦ କରନ୍ତୁ';
+    });
 
     candle.addEventListener('click', (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       candle.classList.add('is-lit');
+      if (!musicStarted) {
+        musicStarted = true;
+        weddingMusic.play().catch(() => { musicStarted = false; });
+      }
       if (reducedMotion.matches) return;
 
       event.preventDefault();
